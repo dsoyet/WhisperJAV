@@ -31,6 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+from whisperjav.cache import whisperjav_cache_root
 from whisperjav.crispasr.errors import CrispASRSetupError
 from whisperjav.crispasr.manifest import ModelFile
 from whisperjav.utils.logger import logger
@@ -96,11 +97,6 @@ def mb(n_bytes: int) -> str:
 # ---------------------------------------------------------------------------------------------------
 # Places
 # ---------------------------------------------------------------------------------------------------
-
-def whisperjav_cache_root() -> Path:
-    """WhisperJAV's own cache folder (~/.cache/whisperjav)."""
-    return Path.home() / ".cache" / "whisperjav"
-
 
 def _verified_models_record() -> Path:
     return whisperjav_cache_root() / "crispasr" / "verified-models.json"

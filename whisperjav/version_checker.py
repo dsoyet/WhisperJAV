@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Optional, Tuple, Dict, List
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+from whisperjav.cache import whisperjav_cache_root
 
 # Import version - handle both installed and dev scenarios
 try:
@@ -62,7 +63,7 @@ GITHUB_RELEASES_URL = os.environ.get(
 )
 
 # Cache settings
-CACHE_DIR = Path(os.environ.get('LOCALAPPDATA', Path.home())) / '.whisperjav_cache'
+CACHE_DIR = whisperjav_cache_root()
 VERSION_CACHE_FILE = CACHE_DIR / 'version_check.json'
 CACHE_DURATION_HOURS = int(os.environ.get('WHISPERJAV_CACHE_HOURS', '6'))
 

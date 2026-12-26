@@ -252,17 +252,12 @@ def ensure_numba_cache_dir() -> None:
     ``NUMBA_CACHE_DIR`` environment variable.  If the user has already
     set this variable, we respect their choice.
     """
-    import os
+    from whisperjav.cache import whisperjav_cache_root
+
     if "NUMBA_CACHE_DIR" in os.environ:
         return
 
-    # Choose a platform-appropriate user-writable directory
-    if os.name == "nt":
-        base = os.environ.get("LOCALAPPDATA", os.path.expanduser("~"))
-    else:
-        base = os.environ.get("XDG_CACHE_HOME", os.path.join(os.path.expanduser("~"), ".cache"))
-
-    cache_dir = os.path.join(base, "whisperjav", "numba_cache")
+    cache_dir = str(whisperjav_cache_root() / "numba_cache")
     try:
         os.makedirs(cache_dir, exist_ok=True)
         os.environ["NUMBA_CACHE_DIR"] = cache_dir

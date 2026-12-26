@@ -21,6 +21,7 @@ from typing import Optional, List, Dict, Any, Tuple
 import webview
 from webview import FileDialog
 
+from whisperjav.cache import whisperjav_cache_root
 from whisperjav.utils.process_manager import (
     terminate_process_tree,
     PSUTIL_AVAILABLE,
@@ -4029,10 +4030,9 @@ class WhisperJAVAPI:
         try:
             import json
             from datetime import datetime
-            from pathlib import Path
 
             # Store dismissal in cache directory
-            cache_dir = Path(os.environ.get('LOCALAPPDATA', Path.home())) / '.whisperjav_cache'
+            cache_dir = whisperjav_cache_root()
             cache_dir.mkdir(parents=True, exist_ok=True)
             dismissal_file = cache_dir / 'update_dismissed.json'
 
@@ -4058,9 +4058,8 @@ class WhisperJAVAPI:
         """
         try:
             import json
-            from pathlib import Path
 
-            cache_dir = Path(os.environ.get('LOCALAPPDATA', Path.home())) / '.whisperjav_cache'
+            cache_dir = whisperjav_cache_root()
             dismissal_file = cache_dir / 'update_dismissed.json'
 
             if dismissal_file.exists():

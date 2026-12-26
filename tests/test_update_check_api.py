@@ -74,7 +74,7 @@ def mock_api(tmp_path, monkeypatch):
     This patches the environment to use temp directories and
     avoids importing heavy dependencies like webview.
     """
-    # Patch LOCALAPPDATA to use temp directory
+    monkeypatch.setenv("WHISPERJAV_CACHE_DIR", str(tmp_path))
     monkeypatch.setenv('LOCALAPPDATA', str(tmp_path))
 
     # Create a minimal API class for testing
@@ -278,7 +278,7 @@ class TestDismissUpdateNotification:
         assert result["success"] is True
 
         # Check file was created
-        dismissal_file = tmp_path / '.whisperjav_cache' / 'update_dismissed.json'
+        dismissal_file = tmp_path / 'update_dismissed.json'
         assert dismissal_file.exists()
 
         # Verify contents
@@ -298,7 +298,7 @@ class TestDismissUpdateNotification:
         mock_api.dismiss_update_notification("1.8.0")
 
         # Check only latest version is stored
-        dismissal_file = tmp_path / '.whisperjav_cache' / 'update_dismissed.json'
+        dismissal_file = tmp_path / 'update_dismissed.json'
         with open(dismissal_file) as f:
             data = json.load(f)
         assert data["version"] == "1.8.0"

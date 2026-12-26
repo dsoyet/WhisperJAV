@@ -9,13 +9,14 @@ import time
 from pathlib import Path
 from typing import Dict, List, Set, Tuple, Optional, Any
 from difflib import SequenceMatcher
+from whisperjav.cache import whisperjav_cache_root
 from whisperjav.utils.logger import logger
 from whisperjav.config.sanitization_constants import HallucinationConstants
 from whisperjav.modules import subs_sanitization_gate as gate
 
 
 # Cache configuration
-CACHE_DIR = Path.home() / ".cache" / "whisperjav" / "hallucination_filters"
+CACHE_DIR = whisperjav_cache_root() / "hallucination_filters"
 CACHE_MAX_AGE_DAYS = 7  # Re-download if cache is older than this
 DOWNLOAD_TIMEOUT = 10  # Seconds to wait for download
 
